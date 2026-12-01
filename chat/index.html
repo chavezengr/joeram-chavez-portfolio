@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask AI | Joeram Chavez</title>
+    <meta
+      name="description"
+      content="Ask an AI assistant about Joeram Chavez's work: his roles, projects, tech stack and how he can help automate a team's work."
+    />
+    <meta property="og:title" content="Ask AI | Joeram Chavez" />
+    <meta property="og:description" content="Ask an AI assistant about Joeram's work, projects and tech stack." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chavezengr.github.io/joeram-chavez-portfolio/chat/" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../Images/J.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Set the saved theme before first paint so the page never flashes the wrong colors.
+      ;(function () {
+        var t = 'dark'
+        try {
+          t = localStorage.getItem('jc-theme') || t
+        } catch (e) {}
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        if (t !== 'dark' && t !== 'light') t = 'dark'
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/chat.tsx"></script>
+  </body>
+</html>

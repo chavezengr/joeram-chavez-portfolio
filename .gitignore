@@ -24,3 +24,10 @@ yarn-error.log*
 
 .vercel
 yarn.lock
+
+# vite build
+/dist
+
+# cloudflare worker (local settings and cache)
+.dev.vars
+.wrangler
