@@ -45,7 +45,7 @@ export const ladder: Rung[] = [
     location: 'Cebu City, Philippines',
     logline: 'Point of sale software, where every query had to be fast.',
     points: [
-      'Built point of sale applications that process and report on store transactions.',
+      'Built point of sale applications that process transactions and generate reports.',
       'Tuned the database logic behind each sale so lookups and reports ran faster.',
       'Built business reports that combine data from several sources, and fixed defects to keep the system stable.',
     ],
@@ -61,12 +61,12 @@ export const ladder: Rung[] = [
     location: 'Cebu City, Philippines',
     logline: 'My first taste of automation: let the machine do the repetitive work.',
     points: [
-      'Built internal tools that set up and manage test server environments, cutting manual setup and lifting team productivity by 40%.',
+      'Built internal tools that set up and manage test server environments, cutting manual setup and lifting team productivity.',
       'Built and grew automated test suites that check web apps across browsers and catch regressions before release.',
-      'Wrote test plans and ran end to end, regression and integration testing, working with developers to track and close defects.',
+      'Wrote test cases, test plans and ran end to end, regression and integration testing, working with developers to track and close defects.',
     ],
     stack: ['C#', 'ASP.NET Core', 'Java', 'Selenium', 'TestNG', 'JUnit', 'Jenkins', 'VSTS', 'Jira', 'Git', 'GitLab', 'Tortoise SVN'],
-    award: 'Team of the Year, 2020',
+    award: 'Awarded as Team of the Year, 2020',
   },
   {
     level: '04',
@@ -79,12 +79,14 @@ export const ladder: Rung[] = [
     location: 'Cebu City and Tokyo, Japan',
     logline: 'Five years across two countries, ending with my first AI projects.',
     points: [
-      'Built an AI learning assistant, plus a security audit tool that inspects company devices and writes the compliance report on its own.',
-      'Designed, built and maintained web applications for banking and media broadcasting clients, from system design through testing and release.',
+      'Built an AI learning assistant application and a security audit tool that checks company devices and generates compliance reports automatically.',
+      'Built and maintained web applications for online banking and file system for media broadcasting client, from system design through testing and release.',
       'Built a server log automation tool that raised team productivity by 50%, and took part in code reviews to keep releases stable.',
+      "Built an internal employee management application, an online booking and ticketing system, and an e-commerce store."
     ],
     stack: [
       'Python',
+      'AI Models',
       'LangChain',
       'Java',
       'JSP',
@@ -101,7 +103,7 @@ export const ladder: Rung[] = [
       'Azure DevOps',
       'GitLab',
     ],
-    award: '3rd Place, ChatAI Contest PSIT, 2025',
+    award: 'Awarded as 3rd Place, ChatAI Contest PSIT, 2025',
   },
   {
     level: '05',
@@ -113,11 +115,11 @@ export const ladder: Rung[] = [
     location: 'Remote, New Jersey, US',
     logline: 'Client work across online stores, CRMs and the cloud.',
     points: [
-      'Moved client data from on-premise CRMs to cloud systems, with automated mapping between platforms and secure server connections.',
-      'Built and customized online store themes so clients could update content themselves, which lifted traffic and engagement.',
-      'Automated repeat business workflows and moved client tools from on-premise servers to the cloud.',
+      'Securely migrated high-volume client data from on-premise systems to the cloud using automated field mapping, and support client after migrations',
+      'Built and customized online store themes that let clients update their own content, increasing traffic and engagement.',
+      'Automated repetitive business workflows and migrated client tools from on-premise servers to the cloud.',
     ],
-    stack: ['AI Automation', 'Workflow Automation', 'n8n', 'Python', 'Data Migration', 'Microsoft Azure', 'GitHub'],
+    stack: ['AI Automation', 'Workflow Automation', 'n8n', 'Python', 'Data Migration', 'Microsoft Azure', 'GitHub', 'AWS', 'Shopify', 'CRMs''],
   },
   {
     level: '06',
@@ -129,9 +131,10 @@ export const ladder: Rung[] = [
     location: 'Remote, Australia',
     logline: 'Building AI that runs real business work, end to end.',
     points: [
-      'Build AI skills, toolkits, agents and integrations that teams install to automate their own workflows.',
-      "Automate a fire services company's project work, from tender estimation and quoting through to approvals and completion documents.",
-      'Build the dashboard for projects and maintenance jobs, where people approve each step. It also connects to Claude, so the team can check and update jobs in chat.',
+      'Built and provide AI skills, toolkits, agents, and integrations that business owners can install to automate their own workflows.',
+      'Build an AI-powered application that helps our fire service client estimate their projects faster and more accurately.',
+      "Automated a fire services company's workflow from start to finish, covering tender estimates, quotes, project and job approvals, completion documents, and maintenance.",
+      'Built a dashboard for managing projects and maintenance jobs, with approvals at each step. It connects to Claude and triggers automations, so the team can track and update their work in one place.',
     ],
     stack: [
       'Claude Code',
