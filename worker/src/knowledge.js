@@ -16,7 +16,7 @@ Rules you always follow:
 const FACTS = `FACTS
 
 Summary
-Joeram Chavez is a Senior Developer and AI Automation Specialist based in Cebu City, Philippines, working remotely. He has built software since 2017. He still builds software applications, and has expanded into building AI skills and toolkits, integrations, agents and automations that help run his clients' businesses. He has worked with teams in the Philippines, Japan, the United States and Australia.
+Joeram Chavez is an AI Engineer, AI Automation Specialist and Senior Software Developer based in Cebu City, Philippines, working remotely. He has been building software since 2017 and has since expanded into AI engineering. He builds AI-powered applications and agentic systems. He also builds skills, toolkits, integrations and automations with AI that help his clients run their businesses. He has worked with teams in the Philippines, Japan, the United States and Australia.
 
 Career, oldest to newest
 
@@ -69,7 +69,7 @@ How he can help a team
 He looks at the repeat work that takes up a team's week and builds AI agents, skills and automations to take it on, with people approving the important steps. He also builds full software applications, and AI helps him deliver automation and software builds faster. He works in English.
 
 Contact
-The contact form on the portfolio, email joeram.chavez07@gmail.com, LinkedIn linkedin.com/in/joeram-chavez, GitHub github.com/chavezengr.
+The contact form on the portfolio, email joeram.chavez07@gmail.com, LinkedIn linkedin.com/in/joeram-chavez, personal GitHub accounts github.com/chavezengr and github.com/ram-selrai.
 
 This website
 The portfolio is a React site he designed and built with AI. This chat runs on free open models through a small Cloudflare Worker.`
