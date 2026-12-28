@@ -9,7 +9,9 @@ export const themes = [
 
 export type ThemeId = (typeof themes)[number]['id']
 
-export const THEME_KEY = 'jc-theme'
+// Renamed from 'jc-theme' so a light or auto choice saved on the old site no longer
+// overrides the dark default. index.html and chat/index.html read the same key.
+export const THEME_KEY = 'jc-theme-v2'
 export const DEFAULT_THEME: ThemeId = 'dark'
 
 export function readSavedTheme(): ThemeId {

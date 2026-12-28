@@ -1,6 +1,8 @@
 // All portfolio content lives here, so text edits never touch layout code.
 // Skills per role come from the LinkedIn profile (trimmed where a role lists 20+).
 
+import type { IconName } from './icons'
+
 export type Rung = {
   level: string
   year: string
@@ -119,7 +121,7 @@ export const ladder: Rung[] = [
       'Built and customized online store themes that let clients update their own content, increasing traffic and engagement.',
       'Automated repetitive business workflows and migrated client tools from on-premise servers to the cloud.',
     ],
-    stack: ['AI Automation', 'Workflow Automation', 'n8n', 'Python', 'Data Migration', 'Microsoft Azure', 'GitHub', 'AWS', 'Shopify', 'CRMs''],
+    stack: ['AI Automation', 'Workflow Automation', 'n8n', 'Python', 'Data Migration', 'Microsoft Azure', 'GitHub', 'AWS', 'Shopify', 'CRMs'],
   },
   {
     level: '06',
@@ -159,11 +161,63 @@ export const ladder: Rung[] = [
   },
 ]
 
-export const toolkit = [
-  { title: 'AI and automation', items: ['Claude Code', 'Claude Skills, Kits, and subagents', 'OpenAI Codex', 'MCP', 'n8n', 'LangChain', 'Workflow automation'] },
-  { title: 'Build', items: ['Python', 'TypeScript', 'JavaScript', 'Next.js', 'React', 'React Native', 'Expo Router', 'Java', 'Spring Boot', 'C#', '.NET', 'Visual Basic'] },
-  { title: 'Test', items: ['Playwright', 'Selenium', 'TestNG', 'JUnit', 'Jenkins', 'Test automation frameworks', 'Code review'] },
-  { title: 'Cloud and data', items: ['Microsoft Azure', 'AWS', 'Google Cloud', 'Vercel', 'Cloudflare', 'Render', 'GitHub', 'PostgreSQL', 'SQL Server', 'MySQL'] },
+export const toolkit: { title: string; items: { name: string; icon: IconName }[] }[] = [
+  {
+    title: 'AI and automation',
+    items: [
+      { name: 'Claude Code', icon: 'claudeCode' },
+      { name: 'Claude Skills, Kits, and subagents', icon: 'claude' },
+      { name: 'OpenAI Codex', icon: 'openai' },
+      { name: 'MCP', icon: 'mcp' },
+      { name: 'n8n', icon: 'n8n' },
+      { name: 'LangChain', icon: 'langchain' },
+      { name: 'Workflow automation', icon: 'workflow' },
+    ],
+  },
+  {
+    title: 'Build',
+    items: [
+      { name: 'Python', icon: 'python' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'React', icon: 'react' },
+      { name: 'React Native', icon: 'react' },
+      { name: 'Expo Router', icon: 'expo' },
+      { name: 'Java', icon: 'java' },
+      { name: 'Spring Boot', icon: 'springBoot' },
+      { name: 'C#', icon: 'csharp' },
+      { name: '.NET', icon: 'dotnet' },
+      { name: 'Visual Basic', icon: 'visualBasic' },
+    ],
+  },
+  {
+    title: 'Test',
+    items: [
+      { name: 'Playwright', icon: 'playwright' },
+      { name: 'Selenium', icon: 'selenium' },
+      { name: 'TestNG', icon: 'testList' },
+      { name: 'JUnit', icon: 'junit' },
+      { name: 'Jenkins', icon: 'jenkins' },
+      { name: 'Test automation frameworks', icon: 'framework' },
+      { name: 'Code review', icon: 'review' },
+    ],
+  },
+  {
+    title: 'Cloud and data',
+    items: [
+      { name: 'Microsoft Azure', icon: 'azure' },
+      { name: 'AWS', icon: 'aws' },
+      { name: 'Google Cloud', icon: 'googleCloud' },
+      { name: 'Vercel', icon: 'vercel' },
+      { name: 'Cloudflare', icon: 'cloudflare' },
+      { name: 'Render', icon: 'render' },
+      { name: 'GitHub', icon: 'github' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'SQL Server', icon: 'sqlServer' },
+      { name: 'MySQL', icon: 'mysql' },
+    ],
+  },
 ]
 
 export const projects = [
@@ -243,6 +297,7 @@ export const contact = {
   email: 'joeram.chavez07@gmail.com',
   linkedin: 'https://www.linkedin.com/in/joeram-chavez/',
   github: 'https://github.com/chavezengr',
+  githubPersonal: 'https://github.com/ram-selrai',
   formspree: 'https://formspree.io/f/xknkpqry',
 }
 

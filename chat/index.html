@@ -25,7 +25,7 @@
       ;(function () {
         var t = 'dark'
         try {
-          t = localStorage.getItem('jc-theme') || t
+          t = localStorage.getItem('jc-theme-v2') || t
         } catch (e) {}
         if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         if (t !== 'dark' && t !== 'light') t = 'dark'

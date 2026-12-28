@@ -2,12 +2,12 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ladder, type Rung } from '../data'
 
 const N = ladder.length
-const STEPS = 4 // ladder rungs between one job and the next
+const STEPS = 4 // hand holds on the rope between one job and the next
 const clamp = (min: number, v: number, max: number) => Math.min(max, Math.max(min, v))
 
-// The climb: a pinned stage while the section scrolls past. Scroll progress moves the
-// rungs down past still rails while a robot climbs in place, so the view "climbs" from
-// the first job (bottom) to the current one (top).
+// The climb: a pinned stage while the section scrolls past. Scroll progress pulls the rope
+// down while a robot climbs it in place, so the view "climbs" from the first job (bottom)
+// to the current one (top). Each job is a knot on the rope.
 export function Ladder({ reduced }: { reduced: boolean }) {
   if (reduced) return <StaticLadder />
   return <ScrollLadder />
@@ -15,10 +15,8 @@ export function Ladder({ reduced }: { reduced: boolean }) {
 
 function ScrollLadder() {
   const sectionRef = useRef<HTMLElement>(null)
-  const ladderRef = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState(0) // continuous job position, 0 .. N-1
-  // gap: pixels between two jobs. half: half the ladder's width. Both follow the screen size.
-  const [size, setSize] = useState({ gap: 160, half: 60 })
+  const [gap, setGap] = useState(160) // pixels between two jobs, follows the screen size
 
   useEffect(() => {
     // The scroll sets a target; the shown position eases toward it every frame, so the
@@ -35,9 +33,7 @@ function ScrollLadder() {
       const travel = el.offsetHeight - window.innerHeight
       target = clamp(0, -rect.top / travel, 1) * (N - 1)
       const h = window.innerHeight
-      const gap = window.innerWidth <= 600 ? clamp(104, h * 0.17, 150) : clamp(120, h * 0.21, 200)
-      const half = (ladderRef.current?.clientWidth ?? 120) / 2
-      setSize((s) => (s.gap === gap && s.half === half ? s : { gap, half }))
+      setGap(window.innerWidth <= 600 ? clamp(104, h * 0.17, 150) : clamp(120, h * 0.21, 200))
     }
     const tick = () => {
       const d = target - shown
@@ -85,13 +81,9 @@ function ScrollLadder() {
   const stageStyle = {
     '--pos': pos.toFixed(4),
     '--last': N - 1,
-    '--R': `${size.gap}px`,
+    '--R': `${gap}px`,
     '--t': `${((pos / (N - 1)) * 100).toFixed(1)}%`,
   } as CSSProperties
-
-  // Plain rungs between the jobs, plus a few past each end so the ladder never looks cut off.
-  const steps: number[] = []
-  for (let k = -3 * STEPS; k <= (N - 1) * STEPS + 3 * STEPS; k++) if (k % STEPS !== 0 || k < 0 || k > (N - 1) * STEPS) steps.push(k)
 
   return (
     <section id="climb" ref={sectionRef} className="climb" style={{ height: `${N * 90 + 60}vh` }}>
@@ -109,26 +101,26 @@ function ScrollLadder() {
           {rung.year}
         </p>
 
-        <div className="ladder" ref={ladderRef}>
-          <div className="ladder__lit" aria-hidden="true" />
-          <ol className="ladder__track">
-            {steps.map((k) => (
-              <li key={`s${k}`} className="ladder__step" aria-hidden="true" style={{ '--i': k / STEPS } as CSSProperties} />
-            ))}
-            {ladder.map((r, i) => (
-              <li
-                key={r.level}
-                className={`ladder__rung${i === active ? ' is-active' : ''}${i < active ? ' is-done' : ''}`}
-                style={{ '--i': i } as CSSProperties}
-              >
-                <button onClick={() => jumpTo(i)} aria-label={`Level ${r.level}: ${r.company}`}>
-                  <span className="ladder__bar" />
-                  <span className="ladder__label">{r.short}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <Climber pos={pos} u={size.gap / STEPS} half={size.half} />
+        <div className="rope">
+          <div className="rope__lit" aria-hidden="true" />
+          <div className="rope__track">
+            <RopeCord />
+            <ol>
+              {ladder.map((r, i) => (
+                <li
+                  key={r.level}
+                  className={`rope__job${i === active ? ' is-active' : ''}${i < active ? ' is-done' : ''}`}
+                  style={{ '--i': i } as CSSProperties}
+                >
+                  <button onClick={() => jumpTo(i)} aria-label={`Level ${r.level}: ${r.company}`}>
+                    <span className="rope__knot" />
+                    <span className="rope__label">{r.short}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Climber pos={pos} u={gap / STEPS} />
         </div>
 
         <article className="scene" key={active} aria-live="polite">
@@ -145,27 +137,37 @@ function ScrollLadder() {
 
 type Pt = [number, number]
 
-// Where the elbow or knee sits for a limb running from `a` to `b`. Seen from behind, a
-// bent limb mostly folds toward the ladder, so the joint only shifts a little sideways:
-// none when the limb is at full stretch (`full`), up to `max` when it is folded short.
-// `out` picks the side it bends to: -1 left, 1 right.
-function joint(a: Pt, b: Pt, full: number, max: number, out: number): Pt {
-  const dx = b[0] - a[0]
-  const dy = b[1] - a[1]
-  const d = Math.max(0.001, Math.hypot(dx, dy))
-  const bend = max * Math.sqrt(Math.max(0, 1 - (d / full) ** 2))
-  let px = (-dy / d) * bend
-  let py = (dx / d) * bend
-  if (Math.sign(px || out) !== out) {
-    px = -px
-    py = -py
-  }
-  return [a[0] + dx / 2 + px, a[1] + dy / 2 + py]
+// The rope itself: one twisted strand tile repeated down the whole track.
+function RopeCord() {
+  return (
+    <svg className="rope__cord" aria-hidden="true">
+      <defs>
+        <pattern id="rope-twist" width="14" height="16" patternUnits="userSpaceOnUse">
+          <rect className="rope__base" width="14" height="16" />
+          {[-16, 0, 16].map((y) => (
+            <g key={y} transform={`translate(0 ${y})`}>
+              <path className="rope__shine" d="M0 11 C5 10 9 6 14 0" />
+              <path className="rope__groove" d="M0 16 C5 15 9 11 14 5" />
+            </g>
+          ))}
+        </pattern>
+      </defs>
+      <rect width="14" height="100%" rx="5" fill="url(#rope-twist)" />
+    </svg>
+  )
 }
 
-// A hand or foot through one climbing cycle (two rungs). It holds its rung while the rung
-// slides down with the scroll, then lets go and reaches up to the rung two above.
-// Returns how far below its top position it is, in rungs, and how far it is lifted off.
+// Where the elbow or knee sits for a limb running from `a` to `b`: on the straight line at
+// full stretch (`full`), pushed up to `max` along `dir` when the limb is folded short.
+function joint(a: Pt, b: Pt, full: number, max: number, dir: Pt): Pt {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1])
+  const bend = max * Math.sqrt(Math.max(0, 1 - (d / full) ** 2))
+  return [(a[0] + b[0]) / 2 + dir[0] * bend, (a[1] + b[1]) / 2 + dir[1] * bend]
+}
+
+// A hand or foot through one climbing cycle (two holds). It grips the rope while the rope
+// slides down with the scroll, then lets go and reaches up to the hold two above.
+// Returns how far below its top position it is, in holds, and how far it is lifted off.
 const HOLD = 0.68
 function reach(phase: number) {
   const p = phase - Math.floor(phase)
@@ -175,17 +177,15 @@ function reach(phase: number) {
   return { down: 2 * HOLD * (1 - ease), lift: Math.sin(Math.PI * t) }
 }
 
-// The climber: a humanoid robot seen from behind, drawn around the middle of the ladder.
-// `u` is the gap between two rungs in pixels; every length below is a multiple of it.
+// The climber: a humanoid robot seen from behind, hugging the rope (x = 0). `u` is the gap
+// between two hand holds in pixels; every length below is a multiple of it.
 // The scroll drives the climb (limbs, weight shift, shoulder roll, head turn); the CSS
 // adds the idle life (breathing, glowing visor and core) when the page is still.
-function Climber({ pos, u, half }: { pos: number; u: number; half: number }) {
+function Climber({ pos, u }: { pos: number; u: number }) {
   const cycle = (pos * STEPS) / 2
-  const grip = Math.min(half / u, 1.05) // hands and feet stay inside the rails
-  const s = Math.min(1, grip / 0.9) // a narrow ladder (phones) gets a narrower robot
   const turn = Math.sin(cycle * 2 * Math.PI) // -1 while the left hand reaches, 1 for the right
   const bob = 0.07 * Math.sin(cycle * 4 * Math.PI)
-  const sway = 0.1 * turn // the body leans toward the reaching hand
+  const sway = 0.07 * turn // the body leans toward the reaching hand
   const roll = 0.07 * turn // and that shoulder lifts
 
   const lh = reach(cycle) // left hand and right foot move together
@@ -193,18 +193,19 @@ function Climber({ pos, u, half }: { pos: number; u: number; half: number }) {
 
   const shY = -0.78 + bob
   const hipY = 0.52 + bob
-  const lSh: Pt = [-0.5 * s + sway, shY + roll]
-  const rSh: Pt = [0.5 * s + sway, shY - roll]
-  const lHip: Pt = [-0.27 * s + sway * 0.4, hipY]
-  const rHip: Pt = [0.27 * s + sway * 0.4, hipY]
-  const lHand: Pt = [-grip * 0.9 + lh.lift * 0.14, -2 + lh.down - lh.lift * 0.12]
-  const rHand: Pt = [grip * 0.9 - rh.lift * 0.14, -2 + rh.down - rh.lift * 0.12]
-  const lFoot: Pt = [-grip * 0.5 + rh.lift * 0.12, 1 + rh.down - rh.lift * 0.12]
-  const rFoot: Pt = [grip * 0.5 - lh.lift * 0.12, 1 + lh.down - lh.lift * 0.12]
-  const lElbow = joint(lSh, lHand, 1.5, 0.36, -1)
-  const rElbow = joint(rSh, rHand, 1.5, 0.36, 1)
-  const lKnee = joint(lHip, lFoot, 2.0, 0.34, -1)
-  const rKnee = joint(rHip, rFoot, 2.0, 0.34, 1)
+  const lSh: Pt = [-0.46 + sway, shY + roll]
+  const rSh: Pt = [0.46 + sway, shY - roll]
+  const lHip: Pt = [-0.25 + sway * 0.4, hipY]
+  const rHip: Pt = [0.25 + sway * 0.4, hipY]
+  // Hands and feet close on the rope, and swing a little wide while they reach.
+  const lHand: Pt = [-0.05 - lh.lift * 0.22, -2.35 + lh.down]
+  const rHand: Pt = [0.05 + rh.lift * 0.22, -2.35 + rh.down]
+  const lFoot: Pt = [-0.13 - rh.lift * 0.2, 1.15 + rh.down * 0.8]
+  const rFoot: Pt = [0.13 + lh.lift * 0.2, 1.15 + lh.down * 0.8]
+  const lElbow = joint(lSh, lHand, 1.75, 0.42, [-1, 0.35])
+  const rElbow = joint(rSh, rHand, 1.75, 0.42, [1, 0.35])
+  const lKnee = joint(lHip, lFoot, 1.95, 0.5, [-1, -0.25])
+  const rKnee = joint(rHip, rFoot, 1.95, 0.5, [1, -0.25])
 
   const px = (n: number) => +(n * u).toFixed(1)
   const P = (p: Pt) => `${px(p[0])} ${px(p[1])}`
@@ -225,7 +226,7 @@ function Climber({ pos, u, half }: { pos: number; u: number; half: number }) {
       <circle className="bot__solid" cx={px(p[0])} cy={px(p[1])} r={px(r * 0.38)} />
     </g>
   )
-  // A hand: a gripper closed around the rung. It opens a little while reaching.
+  // A hand: a gripper closed around the rope. It opens a little while reaching.
   const hand = (p: Pt, lift: number, key: string) => (
     <rect
       key={key}
@@ -243,20 +244,30 @@ function Climber({ pos, u, half }: { pos: number; u: number; half: number }) {
 
   // Torso: wide at the shoulders, narrow at the waist, then the hip block.
   const waistY = 0.12 + bob
-  const waist = 0.25 * s
+  const waist = 0.25
   const torso = `M${P([lSh[0] + 0.04, lSh[1] - 0.16])} L${P([rSh[0] - 0.04, rSh[1] - 0.16])} L${P([rSh[0] + 0.06, rSh[1] + 0.12])} L${P([waist + sway * 0.7, waistY])} L${P([rHip[0] + 0.1, hipY - 0.12])} L${P([rHip[0] + 0.06, hipY + 0.1])} L${P([lHip[0] - 0.06, hipY + 0.1])} L${P([lHip[0] - 0.1, hipY - 0.12])} L${P([-waist + sway * 0.7, waistY])} L${P([lSh[0] - 0.06, lSh[1] + 0.12])} Z`
   const mid = (lSh[0] + rSh[0]) / 2
-  const backPlate = `M${P([mid - 0.26 * s, shY + 0.02])} L${P([mid + 0.26 * s, shY + 0.02])} L${P([sway * 0.8 + 0.16 * s, waistY - 0.1])} L${P([sway * 0.8 - 0.16 * s, waistY - 0.1])} Z`
+  const backPlate = `M${P([mid - 0.26, shY + 0.02])} L${P([mid + 0.26, shY + 0.02])} L${P([sway * 0.8 + 0.16, waistY - 0.1])} L${P([sway * 0.8 - 0.16, waistY - 0.1])} Z`
 
   // Head: turns and tips toward the hand that is reaching.
   const headC: Pt = [mid + sway * 0.5, shY - 0.6]
-  const headW = 0.62 * s
+  const headW = 0.62
   const headH = 0.54
   const look = (turn * 7).toFixed(1)
 
   return (
     <svg className="climber" aria-hidden="true" width="1" height="1" overflow="visible">
-      {/* legs sit behind the body */}
+      {/* seen from behind, the arms reach up the far side of the head and chest */}
+      {limbPart(lSh, lElbow, 0.25, 'la1')}
+      {limbPart(lElbow, lHand, 0.19, 'la2')}
+      {limbPart(rSh, rElbow, 0.25, 'ra1')}
+      {limbPart(rElbow, rHand, 0.19, 'ra2')}
+      {disc(lElbow, 0.12, 'le')}
+      {disc(rElbow, 0.12, 're')}
+      {hand(lHand, lh.lift, 'lh')}
+      {hand(rHand, rh.lift, 'rh')}
+
+      {/* legs sit behind the body, feet pinching the rope */}
       {limbPart(lHip, lKnee, 0.27, 'll1')}
       {limbPart(lKnee, lFoot, 0.21, 'll2')}
       {limbPart(rHip, rKnee, 0.27, 'rl1')}
@@ -297,17 +308,8 @@ function Climber({ pos, u, half }: { pos: number; u: number; half: number }) {
         </g>
       </g>
 
-      {/* arms in front, reaching up the ladder */}
-      {limbPart(lSh, lElbow, 0.25, 'la1')}
-      {limbPart(lElbow, lHand, 0.19, 'la2')}
-      {limbPart(rSh, rElbow, 0.25, 'ra1')}
-      {limbPart(rElbow, rHand, 0.19, 'ra2')}
       {disc(lSh, 0.16, 'ls')}
       {disc(rSh, 0.16, 'rs')}
-      {disc(lElbow, 0.12, 'le')}
-      {disc(rElbow, 0.12, 're')}
-      {hand(lHand, lh.lift, 'lh')}
-      {hand(rHand, rh.lift, 'rh')}
     </svg>
   )
 }
@@ -338,7 +340,7 @@ function SceneCard({ rung }: { rung: Rung }) {
   )
 }
 
-// Reduced-motion version: the same story as a plain list, newest at the top like a ladder.
+// Reduced-motion version: the same story as a plain list, newest at the top like the climb.
 function StaticLadder() {
   const rungs = [...ladder].reverse()
   return (

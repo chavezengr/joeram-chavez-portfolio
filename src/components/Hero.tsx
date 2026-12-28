@@ -10,12 +10,13 @@ export function Hero({ ready }: { ready: boolean }) {
       <div className="hero__copy">
         <p className="status">
           <span className="status__dot" aria-hidden="true" />
-          online <span className="status__sep">/</span> Senior Developer and AI Automation Specialist
+          online <span className="status__sep">/</span> AI Engineer, AI Automation Specialist and Senior Software Developer
         </p>
         <h1>Joeram Chavez</h1>
         <p className="hero__lede">
-          Since I began developing software in 2017, I’ve continued building software applications while expanding into
-          building AI skills and toolkits, integrations, agents, and automations that help run my clients’ businesses.
+          I’ve been building software since 2017 and have since expanded into AI engineering. I build AI-powered
+          applications and agentic systems. I also build skills, toolkits, integrations, and automations with AI that help
+          my clients run their businesses.
         </p>
         <div className="hero__actions">
           <a className="btn btn--primary" href="#climb">
