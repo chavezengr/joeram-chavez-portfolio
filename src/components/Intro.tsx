@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import portrait from '../assets/joeram-li.jpg'
+import { site } from '../data'
 
 // A boot sequence: a few terminal lines come online, then the name and portrait.
 // Timings live in styles.css (.boot*). The total runs about 9.5 seconds:
@@ -48,8 +49,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
         <div className="boot__face">
           <img src={portrait} alt="" />
         </div>
-        <h2>Joeram Chavez</h2>
-        <p>Software Developer to AI Automation Specialist</p>
+        <h2>{site.hero.name}</h2>
+        <p>{site.intro.tagline}</p>
       </div>
 
       <button className="boot__skip" onClick={onDone}>

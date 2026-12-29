@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <!--
+      Limits what this page may load and where it may send data: the editor script from unpkg,
+      its fonts from jsDelivr, and GitHub's API. Anything else is blocked by the browser, so a
+      stray script could not send the sign-in token elsewhere. Based on sveltiacms.app/docs/security/csp
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        style-src 'self' 'unsafe-inline';
+        font-src 'self' https://cdn.jsdelivr.net;
+        img-src 'self' blob: data: https://*.githubusercontent.com;
+        media-src blob:;
+        frame-src blob:;
+        script-src 'self' https://unpkg.com;
+        connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com;
+        manifest-src blob:;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'none'
+      "
+    />
+    <title>Edit content | Joeram Chavez</title>
+    <link rel="icon" href="../Images/J.png" />
+    <style>
+      #cms-loading {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        color-scheme: light dark;
+        background: Canvas;
+        color: CanvasText;
+        font: 16px system-ui;
+      }
+
+      /* Show the help text after 10 seconds */
+      #cms-loading .slow {
+        visibility: hidden;
+        animation: show 0s 10s forwards;
+      }
+
+      @keyframes show {
+        to {
+          visibility: visible;
+        }
+      }
+
+      /* Hide the message once the editor appears */
+      body:has(.app-shell) #cms-loading {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cms-loading">
+      <p>Loading the editor…</p>
+      <p class="slow">This is taking longer than usual. Check your connection and reload the page.</p>
+    </div>
+    <!-- Sveltia CMS. Its settings are in public/admin/config.yml. How to use it: docs/editing-content.md -->
+    <script src="https://unpkg.com/@sveltia/cms@^5/dist/sveltia-cms.js"></script>
+  </body>
+</html>

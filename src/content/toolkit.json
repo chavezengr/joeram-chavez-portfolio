@@ -1,0 +1,166 @@
+[
+  {
+    "title": "AI and automation",
+    "items": [
+      {
+        "name": "Claude Code",
+        "icon": "claudeCode"
+      },
+      {
+        "name": "Claude Skills, Kits, and subagents",
+        "icon": "claude"
+      },
+      {
+        "name": "OpenAI Codex",
+        "icon": "openai"
+      },
+      {
+        "name": "MCP",
+        "icon": "mcp"
+      },
+      {
+        "name": "n8n",
+        "icon": "n8n"
+      },
+      {
+        "name": "LangChain",
+        "icon": "langchain"
+      },
+      {
+        "name": "Workflow automation",
+        "icon": "workflow"
+      }
+    ]
+  },
+  {
+    "title": "Build",
+    "items": [
+      {
+        "name": "Python",
+        "icon": "python"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "typescript"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "javascript"
+      },
+      {
+        "name": "Next.js",
+        "icon": "nextjs"
+      },
+      {
+        "name": "React",
+        "icon": "react"
+      },
+      {
+        "name": "React Native",
+        "icon": "react"
+      },
+      {
+        "name": "Expo Router",
+        "icon": "expo"
+      },
+      {
+        "name": "Java",
+        "icon": "java"
+      },
+      {
+        "name": "Spring Boot",
+        "icon": "springBoot"
+      },
+      {
+        "name": "C#",
+        "icon": "csharp"
+      },
+      {
+        "name": ".NET",
+        "icon": "dotnet"
+      },
+      {
+        "name": "Visual Basic",
+        "icon": "visualBasic"
+      }
+    ]
+  },
+  {
+    "title": "Test",
+    "items": [
+      {
+        "name": "Playwright",
+        "icon": "playwright"
+      },
+      {
+        "name": "Selenium",
+        "icon": "selenium"
+      },
+      {
+        "name": "TestNG",
+        "icon": "testList"
+      },
+      {
+        "name": "JUnit",
+        "icon": "junit"
+      },
+      {
+        "name": "Jenkins",
+        "icon": "jenkins"
+      },
+      {
+        "name": "Test automation frameworks",
+        "icon": "framework"
+      },
+      {
+        "name": "Code review",
+        "icon": "review"
+      }
+    ]
+  },
+  {
+    "title": "Cloud and data",
+    "items": [
+      {
+        "name": "Microsoft Azure",
+        "icon": "azure"
+      },
+      {
+        "name": "AWS",
+        "icon": "aws"
+      },
+      {
+        "name": "Google Cloud",
+        "icon": "googleCloud"
+      },
+      {
+        "name": "Vercel",
+        "icon": "vercel"
+      },
+      {
+        "name": "Cloudflare",
+        "icon": "cloudflare"
+      },
+      {
+        "name": "Render",
+        "icon": "render"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "postgresql"
+      },
+      {
+        "name": "SQL Server",
+        "icon": "sqlServer"
+      },
+      {
+        "name": "MySQL",
+        "icon": "mysql"
+      }
+    ]
+  }
+]

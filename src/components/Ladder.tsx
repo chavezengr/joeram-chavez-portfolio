@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ladder, type Rung } from '../data'
+import { ladder, site, type Rung } from '../data'
 
 const N = ladder.length
 const STEPS = 4 // hand holds on the rope between one job and the next
@@ -347,7 +347,7 @@ function StaticLadder() {
     <section id="climb" className="climb-static" style={{ '--t': '100%' } as CSSProperties}>
       <header className="section-head">
         <p className="eyebrow">// the climb</p>
-        <h2>From first rung to now</h2>
+        <h2>{site.climb.title}</h2>
       </header>
       <ol>
         {rungs.map((r) => (

@@ -1286,6 +1286,36 @@ p {
 .form--done h3 { font-size: 1.8rem; letter-spacing: -0.03em; }
 .form--done p { color: var(--muted); }
 
+/* A contact card that opens the resume request instead of following a link. */
+.contact__card--button {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Resume request dialog. The box itself is the .form inside it. */
+.request {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+}
+.request::backdrop {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+.request__head h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+.request__head p { margin-top: 6px; color: var(--muted); }
+.request__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.request__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
 .footer {
   padding: 80px var(--gutter) 56px;
   text-align: center;
