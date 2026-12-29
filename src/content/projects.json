@@ -1,0 +1,72 @@
+[
+  {
+    "title": "AI skills and toolkits",
+    "tag": "SelrAI",
+    "text": "Reusable skills, agents and kits that teams install to hand repeat work to AI, plus automations built with automation tools and AI. Each one is tested before release."
+  },
+  {
+    "title": "Fire services automation dashboard",
+    "tag": "SelrAI",
+    "text": "A dashboard where AI agents handle projects and maintenance jobs from tender to completion. Staff approve each step, and it connects to Claude."
+  },
+  {
+    "title": "Takeoff AI",
+    "tag": "SelrAI",
+    "text": "A fire protection estimating app. AI reads the tender drawings and specification and counts the equipment on each sheet, the estimator checks it, then it prices the job from their own rates and exports the Bill of Quantities."
+  },
+  {
+    "title": "Cloud migration and integrations",
+    "tag": "Klouded",
+    "text": "Built automations that migrated large volumes of business owners' data, along with their tools, from on-premise servers to cloud services. Also connected their tools to each other and automated their workflows."
+  },
+  {
+    "title": "AI learning assistant",
+    "tag": "Fujitsu",
+    "text": "A web app that gives learners interactive help and personal support, built on large language models."
+  },
+  {
+    "title": "Security Audit Tool",
+    "tag": "Fujitsu",
+    "text": "Inspects company devices on its own and writes the monthly compliance report, so audits stop eating whole days."
+  },
+  {
+    "title": "Online banking for Japan",
+    "tag": "Fujitsu",
+    "text": "Built front end and back end applications for an online banking platform used in Japan."
+  },
+  {
+    "title": "Media broadcasting file system",
+    "tag": "Fujitsu",
+    "text": "Maintained the file system a Japanese media broadcaster runs on, and built automation tools that manage the log files of its servers."
+  },
+  {
+    "title": "E-commerce and online reservations",
+    "tag": "Fujitsu",
+    "text": "Built an e-commerce application and an online reservation application, from design through testing."
+  },
+  {
+    "title": "Test environment automation",
+    "tag": "FPT",
+    "text": "Built tools that set up and manage the server environments used to test software, replacing slow manual setup."
+  },
+  {
+    "title": "Automated testing framework",
+    "tag": "FPT",
+    "text": "Built a testing framework that runs automated checks on web applications and catches regressions before release."
+  },
+  {
+    "title": "Point of sale applications",
+    "tag": "Jinisys",
+    "text": "Built POS applications that process store transactions and produce the sales reports behind them."
+  },
+  {
+    "title": "Resort reservations and real estate apps",
+    "tag": "Mindweb",
+    "text": "Built a reservation web application for a resort, and a web application for a real estate business."
+  },
+  {
+    "title": "Raspberry Pi security system",
+    "tag": "Mindweb",
+    "text": "Built a security system application that works with Raspberry Pi hardware."
+  }
+]

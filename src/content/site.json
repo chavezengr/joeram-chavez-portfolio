@@ -1,0 +1,40 @@
+{
+  "hero": {
+    "name": "Joeram Chavez",
+    "status": "AI Engineer, AI Automation Specialist and Senior Software Developer",
+    "lede": "I’ve been building software since 2017 and have since expanded into AI engineering. I build AI-powered applications and agentic systems. I also build skills, toolkits, integrations, and automations with AI that help my clients run their businesses.",
+    "stats": [
+      {
+        "label": "Building since",
+        "value": "2017"
+      },
+      {
+        "label": "Teams",
+        "value": "6"
+      },
+      {
+        "label": "Worked across",
+        "value": "PH, JP, US, AU"
+      }
+    ]
+  },
+  "intro": {
+    "tagline": "Software Developer to AI Automation Specialist"
+  },
+  "climb": {
+    "title": "From first rung to now"
+  },
+  "work": {
+    "title": "Things I built along the way"
+  },
+  "stack": {
+    "title": "What I work with"
+  },
+  "contact": {
+    "title": "Have work that should run itself?",
+    "lede": "Tell me what eats your team's week, and I'll show you how AI can fast-track the automation or software build."
+  },
+  "footer": {
+    "location": "Cebu City, Philippines"
+  }
+}

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { contact, projects, toolkit } from '../data'
+import { awards, contact, projects, resume, site, toolkit } from '../data'
 import { icons, type Icon, type IconName } from '../icons'
+import { ResumeRequest } from './ResumeRequest'
 
 function ToolIcon({ name }: { name: IconName }) {
   const icon: Icon = icons[name]
@@ -16,7 +17,7 @@ export function Projects() {
     <section id="work" className="section">
       <header className="section-head" data-reveal>
         <p className="eyebrow">// selected work</p>
-        <h2>Things I built along the way</h2>
+        <h2>{site.work.title}</h2>
       </header>
       <div className="projects">
         {projects.map((p, i) => (
@@ -36,7 +37,7 @@ export function Toolkit() {
     <section id="stack" className="section">
       <header className="section-head" data-reveal>
         <p className="eyebrow">// tech stack</p>
-        <h2>What I work with</h2>
+        <h2>{site.stack.title}</h2>
       </header>
       <div className="toolkit">
         {toolkit.map((g) => (
@@ -53,17 +54,15 @@ export function Toolkit() {
           </div>
         ))}
       </div>
-      <div className="awards" data-reveal>
-        <p>
-          <b>Team of the Year</b> FPT Software Philippines, 2020
-        </p>
-        <p>
-          <b>3rd Place, ChatAI Contest PSIT</b> Fujitsu Philippines, 2025
-        </p>
-        <p>
-          <b>BS Computer Engineering</b> Cebu Institute of Technology University, 2017
-        </p>
-      </div>
+      {awards.length > 0 && (
+        <div className="awards" data-reveal>
+          {awards.map((a) => (
+            <p key={a.title}>
+              <b>{a.title}</b> {a.detail}
+            </p>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
@@ -78,6 +77,36 @@ const githubIcon = (
   </svg>
 )
 
+const lineIcon = { ...svg, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' } as const
+
+const downloadIcon = (
+  <svg {...lineIcon}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M12 11v6" />
+    <path d="m9.5 14.5 2.5 2.5 2.5-2.5" />
+  </svg>
+)
+
+const requestIcon = (
+  <svg {...lineIcon}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5" />
+    <path d="M9 13h6" />
+    <path d="M9 17h4" />
+  </svg>
+)
+
+// What a profile link shows on its card: the path of the address, like "in/joeram-chavez".
+function handle(url: string) {
+  try {
+    return new URL(url).pathname.replace(/^\/+|\/+$/g, '') || url
+  } catch {
+    return url
+  }
+}
+
+// A link left blank in the admin page drops its card.
 const links = [
   {
     label: 'Email',
@@ -93,7 +122,7 @@ const links = [
   },
   {
     label: 'LinkedIn',
-    value: 'in/joeram-chavez',
+    value: handle(contact.linkedin),
     href: contact.linkedin,
     external: true,
     icon: (
@@ -104,22 +133,23 @@ const links = [
   },
   {
     label: 'GitHub (personal)',
-    value: 'chavezengr',
+    value: handle(contact.github),
     href: contact.github,
     external: true,
     icon: githubIcon,
   },
   {
     label: 'GitHub (personal)',
-    value: 'ram-selrai',
+    value: handle(contact.githubPersonal),
     href: contact.githubPersonal,
     external: true,
     icon: githubIcon,
   },
-]
+].filter((l) => l.value)
 
 export function Contact() {
   const [status, setStatus] = useState<Status>('idle')
+  const [requesting, setRequesting] = useState(false)
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -140,10 +170,8 @@ export function Contact() {
     <section id="contact" className="section contact">
       <header className="section-head" data-reveal>
         <p className="eyebrow">// contact</p>
-        <h2>Have work that should run itself?</h2>
-        <p className="section-lede section-lede--wide">
-          Tell me what eats your team's week, and I'll show you how AI can fast-track the automation or software build.
-        </p>
+        <h2>{site.contact.title}</h2>
+        {site.contact.lede && <p className="section-lede section-lede--wide">{site.contact.lede}</p>}
       </header>
       <div className="contact__grid">
         <ul className="contact__links" data-reveal>
@@ -167,6 +195,38 @@ export function Contact() {
               </a>
             </li>
           ))}
+          {resume.showDownload && (
+            <li>
+              <a className="contact__card" href={resume.url} target="_blank" rel="noreferrer">
+                <span className="contact__icon" aria-hidden="true">
+                  {downloadIcon}
+                </span>
+                <span className="contact__text">
+                  <span className="contact__label">Resume</span>
+                  <span className="contact__value">Download PDF</span>
+                </span>
+                <span className="contact__arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            </li>
+          )}
+          {resume.showRequest && (
+            <li>
+              <button type="button" className="contact__card contact__card--button" onClick={() => setRequesting(true)}>
+                <span className="contact__icon" aria-hidden="true">
+                  {requestIcon}
+                </span>
+                <span className="contact__text">
+                  <span className="contact__label">Resume</span>
+                  <span className="contact__value">Request updated resume</span>
+                </span>
+                <span className="contact__arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
+            </li>
+          )}
         </ul>
 
         {status === 'sent' ? (
@@ -199,6 +259,7 @@ export function Contact() {
           </form>
         )}
       </div>
+      {resume.showRequest && <ResumeRequest open={requesting} onClose={() => setRequesting(false)} />}
     </section>
   )
 }
@@ -207,9 +268,12 @@ export function Footer() {
   return (
     <footer className="footer">
       <p className="footer__credits">
-        <span>// end of log. designed and built by</span> Joeram Chavez
+        <span>// end of log. designed and built by</span> {site.hero.name}
       </p>
-      <p className="footer__small">Cebu City, Philippines &middot; {new Date().getFullYear()}</p>
+      <p className="footer__small">
+        {site.footer.location && <>{site.footer.location} &middot; </>}
+        {new Date().getFullYear()}
+      </p>
     </footer>
   )
 }

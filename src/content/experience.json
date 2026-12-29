@@ -1,0 +1,176 @@
+[
+  {
+    "year": "2017",
+    "company": "Mindweb eSolutions",
+    "short": "Mindweb",
+    "role": "Software Developer",
+    "period": "Feb 2017 to Oct 2017",
+    "location": "Cebu City, Philippines",
+    "logline": "First job out of Computer Engineering, at a startup where everyone shipped.",
+    "points": [
+      "Built and maintained web applications for clients, including one that connects to external hardware devices.",
+      "Designed the databases and queries behind those apps so client data stayed accurate and fast.",
+      "Built responsive client websites and tested every release end to end before launch."
+    ],
+    "stack": [
+      "C#",
+      ".NET Framework",
+      "HTML",
+      "CSS",
+      "Microsoft SQL Server",
+      "MySQL",
+      "SQLite",
+      "TestNG",
+      "Git",
+      "GitHub"
+    ]
+  },
+  {
+    "year": "2017",
+    "company": "Jinisys Software",
+    "short": "Jinisys",
+    "role": "Software Developer",
+    "period": "Nov 2017 to Jan 2018",
+    "location": "Cebu City, Philippines",
+    "logline": "Point of sale software, where every query had to be fast.",
+    "points": [
+      "Built point of sale applications that process transactions and generate reports.",
+      "Tuned the database logic behind each sale so lookups and reports ran faster.",
+      "Built business reports that combine data from several sources, and fixed defects to keep the system stable."
+    ],
+    "stack": [
+      "C#",
+      ".NET Framework",
+      "Microsoft SQL Server",
+      "TestNG",
+      "Git",
+      "GitLab"
+    ]
+  },
+  {
+    "year": "2018",
+    "company": "FPT Software",
+    "short": "FPT",
+    "role": "Software Automation Test Engineer",
+    "period": "Mar 2018 to Mar 2020",
+    "location": "Cebu City, Philippines",
+    "logline": "My first taste of automation: let the machine do the repetitive work.",
+    "points": [
+      "Built internal tools that set up and manage test server environments, cutting manual setup and lifting team productivity.",
+      "Built and grew automated test suites that check web apps across browsers and catch regressions before release.",
+      "Wrote test cases, test plans and ran end to end, regression and integration testing, working with developers to track and close defects."
+    ],
+    "stack": [
+      "C#",
+      "ASP.NET Core",
+      "Java",
+      "Selenium",
+      "TestNG",
+      "JUnit",
+      "Jenkins",
+      "VSTS",
+      "Jira",
+      "Git",
+      "GitLab",
+      "Tortoise SVN"
+    ],
+    "award": "Awarded as Team of the Year, 2020"
+  },
+  {
+    "year": "2020",
+    "company": "Fujitsu",
+    "short": "Fujitsu",
+    "entity": "WeServ Systems International, Cebu, and Fujitsu Limited, Tokyo",
+    "role": "Application Systems Engineer",
+    "period": "May 2020 to Mar 2025",
+    "location": "Cebu City and Tokyo, Japan",
+    "logline": "Five years across two countries, ending with my first AI projects.",
+    "points": [
+      "Built an AI learning assistant application and a security audit tool that checks company devices and generates compliance reports automatically.",
+      "Built and maintained web applications for online banking and file system for media broadcasting client, from system design through testing and release.",
+      "Built a server log automation tool that raised team productivity by 50%, and took part in code reviews to keep releases stable.",
+      "Built an internal employee management application, an online booking and ticketing system, and an e-commerce store."
+    ],
+    "stack": [
+      "Python",
+      "AI Models",
+      "LangChain",
+      "Java",
+      "JSP",
+      "Servlets",
+      "Spring Boot",
+      "React.js",
+      "Redux.js",
+      "TypeScript",
+      "AngularJS",
+      "ASP.NET MVC",
+      "Entity Framework Core",
+      "PostgreSQL",
+      "MySQL",
+      "Azure DevOps",
+      "GitLab"
+    ],
+    "award": "Awarded as 3rd Place, ChatAI Contest PSIT, 2025"
+  },
+  {
+    "year": "2024",
+    "company": "Klouded, LLC",
+    "short": "Klouded",
+    "role": "Solutions Developer",
+    "period": "Oct 2024 to Dec 2025",
+    "location": "Remote, New Jersey, US",
+    "logline": "Client work across online stores, CRMs and the cloud.",
+    "points": [
+      "Securely migrated high-volume client data from on-premise systems to the cloud using automated field mapping, and support client after migrations",
+      "Built and customized online store themes that let clients update their own content, increasing traffic and engagement.",
+      "Automated repetitive business workflows and migrated client tools from on-premise servers to the cloud."
+    ],
+    "stack": [
+      "AI Automation",
+      "Workflow Automation",
+      "n8n",
+      "Python",
+      "Data Migration",
+      "Microsoft Azure",
+      "GitHub",
+      "AWS",
+      "Shopify",
+      "CRMs"
+    ]
+  },
+  {
+    "year": "Now",
+    "company": "SelrAI",
+    "short": "SelrAI",
+    "role": "Senior Developer / AI Automation Specialist",
+    "period": "Oct 2025 to Present",
+    "location": "Remote, Australia",
+    "logline": "Building AI that runs real business work, end to end.",
+    "points": [
+      "Built and provide AI skills, toolkits, agents, and integrations that business owners can install to automate their own workflows.",
+      "Build an AI-powered application that helps our fire service client estimate their projects faster and more accurately.",
+      "Automated a fire services company's workflow from start to finish, covering tender estimates, quotes, project and job approvals, completion documents, and maintenance.",
+      "Built a dashboard for managing projects and maintenance jobs, with approvals at each step. It connects to Claude and triggers automations, so the team can track and update their work in one place."
+    ],
+    "stack": [
+      "Claude Code",
+      "Claude Skills",
+      "Claude Code Subagents",
+      "Claude Cowork",
+      "OpenAI Codex",
+      "MCP",
+      "n8n",
+      "AI Automation",
+      "Workflow Automation",
+      "Python",
+      "Next.js",
+      "GitHub",
+      "Microsoft Azure",
+      "AWS",
+      "Google Cloud",
+      "Vercel",
+      "Cloudflare",
+      "Render"
+    ]
+  }
+]

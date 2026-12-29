@@ -1,0 +1,219 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Settings for the content editor at /admin/ (Sveltia CMS).
+# Each entry below maps to one file in src/content/. Saving in the editor commits that file
+# to the main branch, and the "Deploy site" workflow rebuilds the live site.
+# How to sign in and edit: docs/editing-content.md
+
+backend:
+  name: github
+  repo: chavezengr/joeram-chavez-portfolio
+  branch: main
+  # Sign-in is by GitHub access token only. Nothing can be read or saved without one
+  # that has write access to this repository.
+  auth_methods: [token]
+
+site_url: https://chavezengr.github.io/joeram-chavez-portfolio/
+
+# Uploaded files. The only upload is the resume, so everything goes in one folder.
+media_folder: /public/resume
+public_folder: /resume
+
+singletons:
+  - name: resume
+    label: Resume
+    icon: description
+    file: src/content/resume.json
+    fields:
+      - name: file
+        label: Resume file (PDF)
+        widget: file
+        accept: application/pdf
+        required: false
+        hint: Upload a new PDF here to replace the one recruiters download.
+      - name: showDownload
+        label: Show the download buttons
+        widget: boolean
+        default: true
+        hint: Turn off to hide "Resume (PDF)" and "Download PDF" from the site.
+      - name: showRequest
+        label: Show the "Request updated resume" button
+        widget: boolean
+        default: true
+        hint: Requests arrive in the same inbox as the contact form.
+
+  - name: site
+    label: Page text
+    icon: article
+    file: src/content/site.json
+    fields:
+      - name: hero
+        label: Top of the page
+        widget: object
+        fields:
+          - { name: name, label: Name }
+          - { name: status, label: Status line, hint: Shown after "online /" above your name. }
+          - { name: lede, label: Introduction, widget: text }
+          - name: stats
+            label: Quick facts
+            label_singular: Fact
+            widget: list
+            required: false
+            summary: '{{label}}: {{value}}'
+            fields:
+              - { name: label, label: Label }
+              - { name: value, label: Value }
+      - name: intro
+        label: Opening animation
+        widget: object
+        fields:
+          - { name: tagline, label: Line under your name }
+      - name: climb
+        label: Career section
+        widget: object
+        fields:
+          - { name: title, label: Heading, hint: Shown only to visitors who turn off animations. }
+      - name: work
+        label: Projects section
+        widget: object
+        fields:
+          - { name: title, label: Heading }
+      - name: stack
+        label: Tech stack section
+        widget: object
+        fields:
+          - { name: title, label: Heading }
+      - name: contact
+        label: Contact section
+        widget: object
+        fields:
+          - { name: title, label: Heading }
+          - { name: lede, label: Text under the heading, widget: text, required: false }
+      - name: footer
+        label: Footer
+        widget: object
+        fields:
+          - { name: location, label: Location, required: false }
+
+  - name: contact
+    label: Contact links
+    icon: alternate_email
+    file: src/content/contact.json
+    fields:
+      - { name: email, label: Email, required: false, hint: Leave any of these blank to remove its card. }
+      - { name: linkedin, label: LinkedIn address, required: false }
+      - { name: github, label: GitHub address, required: false }
+      - { name: githubPersonal, label: Second GitHub address, required: false }
+      - name: formspree
+        label: Form inbox address (Formspree)
+        required: false
+        hint: The contact form and resume requests are sent here. Change it only if you make a new Formspree form.
+
+collections:
+  - name: experience
+    label: Experience
+    label_singular: Role
+    icon: stairs
+    description: Oldest role first. The last one in the list is your current role and sits at the top of the climb.
+    file: src/content/experience.json
+    identifier_field: company
+    summary: '{{company}}, {{role}}'
+    fields:
+      - { name: company, label: Company }
+      - { name: short, label: Short company name, hint: Shown on the rope next to this role. One word works best. }
+      - { name: entity, label: Line under the company, required: false, hint: For a role that spans more than one company or office. }
+      - { name: role, label: Job title }
+      - { name: year, label: Year shown large, hint: 'The start year, or "Now" for your current role.' }
+      - { name: period, label: Period, hint: 'Example: Oct 2025 to Present' }
+      - { name: location, label: Location }
+      - { name: logline, label: One-line summary, widget: text }
+      - name: points
+        label: What you did
+        label_singular: Point
+        widget: list
+        hint: Three or four short points read best.
+      - name: stack
+        label: Tools and skills
+        label_singular: Tool
+        widget: list
+        required: false
+      - { name: award, label: Award, required: false }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: work
+    file: src/content/projects.json
+    identifier_field: title
+    summary: '{{title}} ({{tag}})'
+    fields:
+      - { name: title, label: Title }
+      - { name: tag, label: Company tag, hint: The small label above the title. }
+      - { name: text, label: Description, widget: text }
+
+  - name: toolkit
+    label: Tech stack
+    label_singular: Group
+    icon: build
+    file: src/content/toolkit.json
+    identifier_field: title
+    fields:
+      - { name: title, label: Group name }
+      - name: items
+        label: Tools
+        label_singular: Tool
+        widget: list
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Name }
+          - name: icon
+            label: Icon
+            widget: select
+            default: workflow
+            options:
+              - { label: 'Plain: workflow', value: workflow }
+              - { label: 'Plain: checklist', value: testList }
+              - { label: 'Plain: layers', value: framework }
+              - { label: 'Plain: code', value: review }
+              - { label: Claude, value: claude }
+              - { label: Claude Code, value: claudeCode }
+              - { label: OpenAI, value: openai }
+              - { label: MCP, value: mcp }
+              - { label: n8n, value: n8n }
+              - { label: LangChain, value: langchain }
+              - { label: Python, value: python }
+              - { label: TypeScript, value: typescript }
+              - { label: JavaScript, value: javascript }
+              - { label: Next.js, value: nextjs }
+              - { label: React, value: react }
+              - { label: Expo, value: expo }
+              - { label: Java, value: java }
+              - { label: Spring Boot, value: springBoot }
+              - { label: 'C#', value: csharp }
+              - { label: .NET, value: dotnet }
+              - { label: Visual Basic, value: visualBasic }
+              - { label: Playwright, value: playwright }
+              - { label: Selenium, value: selenium }
+              - { label: JUnit, value: junit }
+              - { label: Jenkins, value: jenkins }
+              - { label: Microsoft Azure, value: azure }
+              - { label: AWS, value: aws }
+              - { label: Google Cloud, value: googleCloud }
+              - { label: Vercel, value: vercel }
+              - { label: Cloudflare, value: cloudflare }
+              - { label: Render, value: render }
+              - { label: GitHub, value: github }
+              - { label: PostgreSQL, value: postgresql }
+              - { label: SQL Server, value: sqlServer }
+              - { label: MySQL, value: mysql }
+
+  - name: awards
+    label: Awards and education
+    label_singular: Entry
+    icon: emoji_events
+    file: src/content/awards.json
+    identifier_field: title
+    summary: '{{title}}'
+    fields:
+      - { name: title, label: Title, hint: Shown in bold. }
+      - { name: detail, label: Where and when, required: false }

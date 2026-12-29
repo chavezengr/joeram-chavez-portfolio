@@ -1,0 +1,41 @@
+# Rebuilds and publishes the site whenever main changes, including each save made in the
+# content editor at /admin/. It publishes to the gh-pages branch, which GitHub Pages serves,
+# the same way `npm run deploy` does from a computer.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer save replaces a deploy that is still running.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Address of the Ask AI Worker (worker/README.md). Unset until the Worker is deployed;
+          # set it under Settings, Secrets and variables, Actions, Variables.
+          VITE_CHAT_API: ${{ vars.VITE_CHAT_API }}
+      - name: Publish to the gh-pages branch
+        run: >
+          npx gh-pages -d dist --nojekyll
+          -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          -m "Deploy ${GITHUB_SHA}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
